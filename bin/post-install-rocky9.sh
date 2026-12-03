@@ -24,7 +24,7 @@ then
   echo "CHECKING AND INSTALLING PACKAGES:"
 pckarr_centosref=( \
   epel-release environment-modules tree tigervnc-server subversion git \
-  numpy python-matplotlib tcl tk ypbind rpcbind \
+  numpy python-matplotlib tcl tk ypbind rpcbind nfs-utils\
   glibc glibc.i686 elfutils-libelf ksh mesa-libGL \ 
   mesa-libGLU motif libXp libpng libjpeg-turbo \
   expat glibc-devel gdb xorg-x11-fonts-misc \
