@@ -3,6 +3,14 @@ Scripts, modulefiles, etc .. for the Advanced VLSI Lab CAD
 
 # Rocky 9 installation
 
+## Migrating Files
+
+```bash
+rsync -aHAXS --numeric-ids --filter='-x security.selinux' \
+  root@oldhost:/home/jdoe/ /home/nfs1/jdoe/
+restorecon -R /home/nfs1/jdoe
+```
+
 ## VNC Server
 
 ```bash
