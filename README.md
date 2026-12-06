@@ -60,8 +60,22 @@ xfs_quota -x -c 'report -ubN' /home/nfs1 \
    done
 ## Do the same for other mounts eg. /home/nfs2
 
-```
+## For Project Quotas eg. /home/nfs1/projects/NEUMANN
 
+## Entry in /etc/projects
+#05:/home/nfs1/projects/NEUMANN
+## Entry in /etc/projid
+#neumann:05
+
+#`project -s` project -s tags every existing file and subdirectory and sets the inherit flag, so files created later count against the project automatically. 
+xfs_quota -x -c 'project -s neumann' /home/nfs1
+
+#Writes fail with "Disk quota exceeded" at bhard; bsoft only triggers a warning after a grace period. To limit the number of files as well, add isoft=/ihard=
+xfs_quota -x -c 'limit -p bsoft=45g bhard=55g  neumann' /home/nfs1
+
+## To see usage report
+xfs_quota -x -c 'report -p -h' /home/nfs1
+```
 
 ## FreeIPA: OpenLDAP and Kerberos
 
